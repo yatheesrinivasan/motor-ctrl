@@ -3,7 +3,7 @@
 version: 1
 
 project:
-  name: ringbuf
+  name: motor_ctrl
 
 build:
   # One CI build job per preset from CMakePresets.json (add ci-gcc-asan for sanitizers).
@@ -26,6 +26,6 @@ staticAnalysis:
 artifacts:
   # {preset} is replaced by the preset of each build job.
   paths:
-    - build/{preset}/libringbuf.a
+    - build/{preset}/libmotor_ctrl.a
     - build/{preset}/compile_commands.json
   retentionDays: 14

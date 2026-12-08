@@ -5,9 +5,9 @@ Starting point for a C/C++ component: standard layout, CMake build, unit tests a
 > Reviewers: submission summary and CI evidence are in [factory-ci/docs/submission](https://github.com/yatheesrinivasan/factory-ci/blob/main/docs/submission/README.md). Failing-test demo: [PR #1](https://github.com/yatheesrinivasan/cpp-golden-path-template/pull/1).
 
 ```text
-include/ringbuf/ringbuf.h    public API of the sample component (C11, no heap)
-src/ringbuf.c                implementation
-tests/test_ringbuf.cpp       unit tests (GoogleTest)
+include/motor_ctrl/motor_ctrl.h    public API of the sample component (C11, no heap)
+src/motor_ctrl.c                implementation
+tests/test_motor_ctrl.cpp       unit tests (GoogleTest)
 CMakeLists.txt               library target and warnings
 CMakePresets.json            build variants: dev, ci-gcc-debug, ci-clang-release, ci-gcc-asan, cross-arm-cortex-m4
 factory.yaml                 what CI builds (presets, analysis, artifacts)
@@ -58,7 +58,7 @@ CI runs on pull requests, pushes to `main`, and manually (`workflow_dispatch`). 
 - **PR checks:** `ci / CI result` (the required check), plus one `Build & test` job per preset and `Static analysis`.
 - **Run summary:** test results per preset.
 - **Files changed:** cppcheck findings and failed tests as annotations.
-- **Artifacts:** `ringbuf-<preset>` with the library, `junit.xml` and `build-info.json`.
+- **Artifacts:** `motor_ctrl-<preset>` with the library, `junit.xml` and `build-info.json`.
 
 ## Customise
 
