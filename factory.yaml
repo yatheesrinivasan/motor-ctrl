@@ -10,6 +10,7 @@ build:
   presets:
     - ci-gcc-debug
     - ci-clang-release
+    - ci-gcc-asan
   # Same image as the dev container; "" builds directly on the runner.
   toolchainImage: ghcr.io/yatheesrinivasan/factory-toolchain:1.0.0
 
