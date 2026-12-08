@@ -1,0 +1,31 @@
+# What CI builds for this project. The pipeline itself lives in factory-ci;
+# all options: https://github.com/yatheesrinivasan/factory-ci#factoryyaml
+version: 1
+
+project:
+  name: ringbuf
+
+build:
+  # One CI build job per preset from CMakePresets.json (add ci-gcc-asan for sanitizers).
+  presets:
+    - ci-gcc-debug
+    - ci-clang-release
+  # Same image as the dev container; "" builds directly on the runner.
+  toolchainImage: ghcr.io/yatheesrinivasan/factory-toolchain:1.0.0
+
+test:
+  enabled: true
+  timeoutSeconds: 120
+
+staticAnalysis:
+  enabled: true
+  paths: [src]
+  includeDirs: [include]
+  std: c11
+
+artifacts:
+  # {preset} is replaced by the preset of each build job.
+  paths:
+    - build/{preset}/libringbuf.a
+    - build/{preset}/compile_commands.json
+  retentionDays: 14
